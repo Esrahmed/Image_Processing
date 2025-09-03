@@ -1,0 +1,10 @@
+hand=imread('hand.jpg');
+k = ones(3,3) / 9;
+Isp = imnoise(hand,'salt & pepper',0.03); 
+Ig = imnoise(hand,'gaussian',0.02); 
+I_m = imfilter(hand,k); 
+Isp_m = imfilter(Isp,k);
+Ig_m = imfilter(Ig,k); 
+subplot(1,3,1), imshow(I_m);title('apply original');  
+subplot(1,3,2), imshow(Isp_m);title('apply salt & pepper'); 
+subplot(1,3,3), imshow(Ig_m);title('apply gaussian');

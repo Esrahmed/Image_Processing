@@ -1,0 +1,11 @@
+I=imread('flowers-color3.jpg');
+Igray=rgb2gray(I);
+Isp = imnoise(Igray,'salt & pepper',0.03); 
+Ig = imnoise(Igray,'gaussian',0.02); 
+k = fspecial('gaussian', [5 5], 2);  
+I_g = imfilter(Igray,k); 
+Isp_g = imfilter(Isp,k); 
+Ig_g = imfilter(Ig,k); 
+subplot(1,3,1), imshow(I_g);title('gaussian img');
+subplot(1,3,2), imshow(Isp_g);title('gaussian salt & pepper'); 
+subplot(1,3,3), imshow(Ig_g);title('gaussian');

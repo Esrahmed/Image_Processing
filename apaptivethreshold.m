@@ -1,0 +1,10 @@
+img=imread('eye.jpg'); 
+level = graythresh(img);
+Igt = im2bw(img,level);
+Im=imfilter(img,fspecial('average',[15 15]),'replicate');
+It = img - (Im + 20); 
+Ibw=im2bw(It,0);    
+subplot(2,2,1), imshow(img);title('original');
+subplot(2,2,2), imshow(Igt);title('global threshold');
+subplot(2,2,3), imshow(Im);title('median img'); 
+subplot(2,2,4), imshow(Ibw);title('adaptive threshold');

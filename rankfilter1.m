@@ -1,0 +1,10 @@
+I=imread('red_flower.jpeg'); 
+Igray=rgb2gray(I);
+Isp = imnoise(Igray,'salt & pepper',0.03); 
+Ig = imnoise(Igray,'gaussian',0.02); 
+I_m = ordfilt2(Igray,25,ones(5,5)); 
+Isp_m = ordfilt2(Isp,25,ones(5,5)); 
+Ig_m =ordfilt2(Ig,25,ones(5,5)); 
+subplot(1,3,1), imshow(I_m);title('order img');
+subplot(1,3,2), imshow(Isp_m);title('order salt & pepper'); 
+subplot(1,3,3), imshow(Ig_m);title('order gaussian');  

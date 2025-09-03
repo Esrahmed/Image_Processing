@@ -1,0 +1,10 @@
+I=imread('red_flower.jpeg');
+Igray = rgb2gray(I);   
+Isp = imnoise(Igray,'salt & pepper',0.03); 
+Ig = imnoise(Igray,'gaussian',0.02); 
+I_m = medfilt2(Igray,[7 3]);
+Isp_m = medfilt2(Isp,[3 3]); 
+Ig_m =medfilt2(Ig,[3 3]); 
+subplot(1,3,1), imshow(I_m);title('madian original'); 
+subplot(1,3,2), imshow(Isp_m);title('madian salt &pepper'); 
+subplot(1,3,3), imshow(Ig_m);title('madian gaussian'); 
